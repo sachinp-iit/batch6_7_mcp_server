@@ -55,7 +55,7 @@ class BM25Retriever:
 
         # Persist document content and metadata as JSON.
         # The BM25 index itself is reconstructed when we load.
-        self.index_path.mkdir(parents=True, exist_ok=True)
+        self.index_path.parent.mkdir(parents=True, exist_ok=True)
 
         payload = {
             "documents": [
