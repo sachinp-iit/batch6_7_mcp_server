@@ -1,0 +1,42 @@
+[project]
+name = "mcp-server"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    # MCP / server
+    "fastapi>=0.141.1",
+    "python-dotenv>=1.2.3",
+    "mcp[cli]<2",
+
+    # Configuration
+    "pydantic-settings",
+
+    # Langchain
+    "langchain",
+    "langchain-openai>=1.6.0",
+    "langchain-community",
+    "langchain-text-splitters",
+    "langchain-huggingface",
+    "langchain_qdrant",
+
+    # OpenRouter
+    "openai",
+
+    # Embedding/Reranking
+    "sentence-transformers",
+    "torch",
+
+    # Hybrid Retrieval
+    "rank-bm25",
+
+    # Vector Database
+    "qdrant-client",
+
+    # Prompt Templates
+    "jinja2",
+
+    # Extra dependencies
+    "pyyaml>=6.0.3",
+    "uvicorn>=0.52.4",
+    "ruff",
+]

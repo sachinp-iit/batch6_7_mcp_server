@@ -1,0 +1,16 @@
+# Access policies used by the Agent.
+agent_access:
+  # Tools without an explicit policy are denied by default.
+  default_policy: disabled
+
+  # automatic: Available to the LLM during normal conversation
+  # explicit: Requires an explicit operation request.
+  # disabled: Cannot be executed by the Agent.
+  policies:
+    ask_transcripts:
+      access: automatic
+      description: Query and retrieve information from indexed ask_transcripts
+
+    ingest_transcript_files:
+      access: explicit
+      description: Ingest transcript files into the RAG indexes

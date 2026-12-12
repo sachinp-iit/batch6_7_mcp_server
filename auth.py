@@ -1,0 +1,12 @@
+import os
+
+from fastapi import Header, HTTPException, status
+
+def require_api_key(x_api_key = Header(...)):
+    expected = os.getenv("API_KEY")
+    
+    if not expected:
+        raise RuntimeError("API_KEY is not set")
+    
+    if x_api_key != expected:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid API Key.")
